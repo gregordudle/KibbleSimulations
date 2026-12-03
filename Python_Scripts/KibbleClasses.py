@@ -201,6 +201,128 @@ class DynamicPhaseC01(KibblePhase):
         collection = DB["Simu_Data"]
         collection.insert_one(metadata)
         
+class DynamicPhaseC02(KibblePhase):
+    """ Class for the dynamic phase of the Kibble balance simulation.
+        This class inherits from KibblePhase and implements the load_simulate() method.
+        It supposes a motion driver with noise"""
+    
+    def __init__(self,configuration):
+        super().__init__(configuration)
+        self.amplitude = configuration["motion"]["amplitude"]
+        self.offset = configuration["motion"]["offset"]
+        self.period = configuration["motion"]["period"]
+        self.sigma_pos = configuration["motion"]["sigma_pos"]
+        self.T_sample = configuration["motion"]["T_sample"]
+        self.f_cut = configuration["motion"]["f_cut"]
+        self.stopT = configuration["simulation"]["stopTime"]
+        self.nbrInterv = configuration["simulation"]["numberOfIntervals"]
+        print(f"Motion")
+        print("------")
+        print(f"Period: {self.period}")
+        print(f"Amplitude: {self.amplitude}")
+        print(f"Offset: {self.offset}")
+        print(f"sigma_pos: {self.sigma_pos}")
+        print(f"T_sample: {self.T_sample}")
+        print(f"f_cut: {self.f_cut}")
+        print()
+        print(f"Simulation")
+        print("----------")
+        print(f"numberOfIntervals:{self.nbrInterv}")
+        print(f"stopTime: {self.stopT}")
+        #print(f"pos_driver.sigma_pos: 0")
+        
+        self.x_driver_model = configuration["motion"]["driver"]
+        
+        # create the list of files to be loaded
+        self.load_file_list = [
+            self.kibble_dynamic_dir + self.kibble_balance_model + ".mo",
+            self.components_dir + self.coil_model + ".mo",
+            self.driver_dir + self.x_driver_model + ".mo"
+        ]
+
+        self.magnetic_field = configuration["magnetic_field"]
+        self.magnetic_field_filename = self.magnetic_dir + self.magnetic_field + ".csv"
+        
+    def load_simulate(self):
+        """ Required method.
+            Loads the Modelica components and simulate the Kibble balance in the dynamic phase."""
+
+        phase_model = OMCSessionZMQ()
+        
+        phase_model.sendExpression('loadModel(Modelica)')
+        phase_model.sendExpression("cd(\""+self.temp_working_dir+"\")")
+
+        for filename in self.load_file_list:
+            try:
+                print(f"Trying to load {filename} ... ", end= " ")
+                phase_model.sendExpression(f"loadFile(\"{filename}\")")
+                print(f"Success")
+            except:
+                print(f"Error loading file: {filename}")
+                continue
+
+        phase_model.sendExpression(f'translateModel({self.kibble_balance_model})')
+        
+        # The following lines are VERY complicated. Multiple quotes are required and in some cases quotes need to be escaped
+        # The (parsed) command should be
+        #    sendExpression('simulate(DynamicPhaseV03,stopTime=100.0),stopTime=100.0,numberOfIntervals=5000,
+        #                    simflags="-override=peri=20,
+        #                                       ampli=0.003,
+        #                                       magTableFileName=\"C:/Users/gregor.dudle/OneDrive - OST/aFE/2026_Kibble/Modelica_Work/Components/BIPM_MagneticField/BIPM_magnetic_field_01.csv\" " '
+
+        simflags = f'-override=pos_driver.period={self.period},'\
+                    f'pos_driver.amplitude={self.amplitude},'\
+                    f'pos_driver.offset={self.offset},'\
+                    f'pos_driver.sigma_pos={self.sigma_pos},'\
+                    f'pos_driver.T_sample={self.T_sample},'\
+                    f'pos_driver.f_cut={self.f_cut},'\
+                    f'magTableFileName=\\"{self.magnetic_field_filename}\\"'
+
+        sim = phase_model.sendExpression(
+            f'simulate({self.kibble_balance_model},'
+            f'stopTime={self.stopT},'
+            f'numberOfIntervals={self.nbrInterv},'
+            f'simflags="{simflags}",'
+            f'outputFormat="csv")'
+        )
+
+        #shutil.copy(origin_file,results_file_csv) # uncomment if the .csv is needed
+        # collect metadata of the simulation and store them together with the simulation data in the file 'Simulation_xxxxxxxxxxx_res.json'
+        metadata = {
+            'id': self.timestamp,
+            'date': datetime.today().strftime('%Y-%m-%d %H:%M:%S'),
+            'user': os.getlogin(),
+            'KibbleBalanceModel': self.kibble_balance_model,
+            'CoilModel': self.coil_model,
+            'MagneticField': self.magnetic_field,
+            'Motion':{
+                'Driver': self.x_driver_model,
+                'Amplitude':self.amplitude,
+                'Period':self.period,
+                'Offset':self.offset,
+                'sigma_pos':self.sigma_pos,
+                'T_sample':self.T_sample,
+                'f_cut':self.f_cut
+            },
+            
+            'Simulation':  self.list_to_dict(str(sim["simulationOptions"]).split(", "))
+            }
+
+        df = pd.read_csv(self.origin_file)
+
+        package ={
+            'metadata':metadata,
+            'data':df.to_dict(orient="records")
+        }
+        with open(self.results_file_json, "w", newline="") as f:
+            w = f.write(json.dumps(package,indent=4))
+
+        # add simulation to DB
+        client = MongoClient("mongodb://localhost:27017/")
+        DB = client["Simu_Data_Test"]
+        collection = DB["Simu_Data"]
+        collection.insert_one(metadata)
+        
         
 class StaticPhaseC01(KibblePhase):
     """ Class for the static phase of the Kibble balance simulation.

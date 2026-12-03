@@ -53,6 +53,146 @@
             "numberOfIntervals":1000
         }
     },
+    "DynamicPhaseConf06":
+    {
+        "class":"DynamicPhaseC01",
+        "phase":"dynamic",
+        "main":"DynamicPhaseM03",
+        "coil": "BIPM_coil_2V4",
+        "magnetic_field":"BIPM_magnetic_field_01",
+        "motion":{
+            "driver":"triangular_position",
+            "amplitude":0.0041,
+            "offset":0,
+            "period":25
+        },
+        "simulation":{
+            "stopTime":100,
+            "numberOfIntervals":1000
+        },
+        "comment":"This configuration is used to test the effect of a small changes in amplitude on the dynamic phase."
+    },
+    "DynamicPhaseConf07":
+    {
+        "class":"DynamicPhaseC01",
+        "phase":"dynamic",
+        "main":"DynamicPhaseM03",
+        "coil": "BIPM_coil_2V4",
+        "magnetic_field":"BIPM_magnetic_field_01",
+        "motion":{
+            "driver":"triangular_position",
+            "amplitude":0.0039,
+            "offset":0,
+            "period":25
+        },
+        "simulation":{
+            "stopTime":100,
+            "numberOfIntervals":1000
+        },
+        "comment":"This configuration is used to test the effect of a small changes in amplitude on the dynamic phase."
+    },
+    "DynamicPhaseConf08":
+    {
+        "class":"DynamicPhaseC01",
+        "phase":"dynamic",
+        "main":"DynamicPhaseM03",
+        "coil": "BIPM_coil_2V4",
+        "magnetic_field":"BIPM_magnetic_field_01",
+        "motion":{
+            "driver":"triangular_position",
+            "amplitude":0.0039,
+            "offset":0,
+            "period":25.0000002
+        },
+        "simulation":{
+            "stopTime":100,
+            "numberOfIntervals":1000
+        },
+        "comment":"This configuration is used to test the effect of a small changes in amplitude on the dynamic phase."
+    },
+    "DynamicPhaseConf09":
+    {
+        "class":"DynamicPhaseC01",
+        "phase":"dynamic",
+        "main":"DynamicPhaseM03",
+        "coil": "BIPM_coil_2V4",
+        "magnetic_field":"BIPM_magnetic_field_01",
+        "motion":{
+            "driver":"triangular_position",
+            "amplitude":0.0040,
+            "offset":0,
+            "period":25.0000002
+        },
+        "simulation":{
+            "stopTime":100,
+            "numberOfIntervals":1000
+        },
+        "comment":"This configuration is used to test the effect of a small changes in period (to mimic a change in velocity) on the dynamic phase."
+    },
+    "DynamicPhaseConf10":
+    {
+        "class":"DynamicPhaseC01",
+        "phase":"dynamic",
+        "main":"DynamicPhaseM03",
+        "coil": "BIPM_coil_2V4",
+        "magnetic_field":"BIPM_magnetic_field_01",
+        "motion":{
+            "driver":"triangular_position_noise",
+            "amplitude":0.0040,
+            "offset":0,
+            "period":25
+        },
+        "simulation":{
+            "stopTime":100,
+            "numberOfIntervals":1000
+        },
+        "comment":"This configuration is used to test the effect of a small changes in period (to mimic a change in velocity) on the dynamic phase."
+    },
+    "DynamicPhaseConft1":
+    {
+        "class":"DynamicPhaseC02",
+        "phase":"dynamic",
+        "main":"DynamicPhaseM04",
+        "coil": "BIPM_coil_2V4",
+        "magnetic_field":"BIPM_magnetic_field_01",
+        "motion":{
+            "driver":"triangular_position_noise",
+            "amplitude":0.0020,
+            "offset":0,
+            "period":25,
+            "sigma_pos":0.00000,
+            "T_sample":0.01,
+            "f_cut":0.1
+        },
+        "simulation":{
+            "stopTime":100,
+            "numberOfIntervals":1000
+        },
+        "comment":"This configuration is a test of noise parameter setting."
+    },
+        "DynamicPhaseConft2":
+    {
+        "class":"DynamicPhaseC02",
+        "phase":"dynamic",
+        "main":"DynamicPhaseM04",
+        "coil": "BIPM_coil_2V4",
+        "magnetic_field":"BIPM_magnetic_field_01",
+        "motion":{
+            "driver":"triangular_position_noise",
+            "amplitude":0.0040,
+            "offset":0,
+            "period":25,
+            "sigma_pos":0.00005,
+            "T_sample":0.01,
+            "f_cut":0.1
+        },
+        "simulation":{
+            "stopTime":100,
+            "numberOfIntervals":1000
+        },
+        "comment":"This configuration is a test of noise parameter setting."
+    },
+
     "StaticPhaseConf01":
     {
         "class":"StaticPhaseC01",

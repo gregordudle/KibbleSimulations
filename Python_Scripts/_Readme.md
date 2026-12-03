@@ -20,9 +20,9 @@ The files `experiment_nnn.json` contain the sequence of configurations to be sim
 ### Configurations
 The file `configurations.json`contains the description of all configurations that have been used in experiments. To ensure that a configuration can be reproduced later, the parameters of a configuration that has been used in simulations must not be changed. If parameters are to be changed, a configuration with a new label must be defined. 
 ##### Naming convention 
-The configuration have a label 
-- `DynamicConfyy` or  
-- `StaticConfyy`  
+Configurations have a label 
+- `DynamicPhaseConfyy` or  
+- `StaticPhaseConfyy`  
 
 In both cases _yy_ is a unique identifier.  
 
@@ -55,8 +55,8 @@ All classes inherit from a generic class called `KibblePhase` and must implement
 
 ##### Naming convention
 The classes have a name 
-- `DynamicCyy` or
-- `StaticCyy`
+- `DynamicPhaseCyy` or
+- `StaticPhaseCyy`
 
 
 ### Modelica Models
@@ -66,4 +66,4 @@ Modelica models are the main Modelica modules that are run for a simulation. The
 If the modelling is changed, a new number must be attributed to the model.  
 
 ##### Naming convention
-Modules are stored individually in files and must comply with filename conventions. The extension for Modelica modules is `.mo`. The first part of the Module name can be chosen freely, the last three character before the dot are Myy, where yy is a unique label. 
+Modules are stored individually in files and must comply with filename conventions. The extension for Modelica modules is `.mo`. The first part of the Module name can be chosen freely, the last three character before the dot are Myy, where yy is a unique label for the chosen name. 
