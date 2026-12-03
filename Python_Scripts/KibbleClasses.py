@@ -261,7 +261,7 @@ class DynamicPhaseC02(KibblePhase):
                 print(f"Error loading file: {filename}")
                 continue
 
-        phase_model.sendExpression(f'translateModel({self.kibble_balance_model})')
+        #phase_model.sendExpression(f'translateModel({self.kibble_balance_model})')   # dieser Aufruf bringt gem Claude nichts, da mit .simulate(...) erneut übersetzt wird. 
         
         # The following lines are VERY complicated. Multiple quotes are required and in some cases quotes need to be escaped
         # The (parsed) command should be

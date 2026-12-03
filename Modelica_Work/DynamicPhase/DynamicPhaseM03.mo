@@ -8,7 +8,7 @@ model DynamicPhaseM03
   
   BIPMcoil coil(tableFileName = magTableFileName) annotation(
     Placement(transformation(origin = {28, 0}, extent = {{-15, -15}, {15, 15}})));
-  triangular_pos triangular_pos1 annotation(
+  triangular_pos triangular_pos1(amplitude = ampli, period = peri, offset = off) annotation(
     Placement(transformation(origin = {-24, 0}, extent = {{-10, -10}, {10, 10}})));
 equation
   connect(coil.pos_a, coil.pos_b) annotation(
