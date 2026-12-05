@@ -4,11 +4,11 @@ model DynamicPhaseM04 "DynamicPhaseM04"
   parameter String magTableFileName = "C:/Users/gregor.dudle/OneDrive - OST/aFE/2026_Kibble/Modelica_Work/Components/BIPM_MagneticField/BIPM_magnetic_field_02.csv";
   inner Modelica.Blocks.Noise.GlobalSeed globalSeed(
     useAutomaticSeed = false, fixedSeed = 67867967)
-  annotation(Placement(transformation(origin = {-60, 40}, extent = {{-10, -10}, {10, 10}})));
+  annotation(Placement(transformation(origin = {-76, 20}, extent = {{-10, -10}, {10, 10}})));
   
   BIPMcoil coil(tableFileName = magTableFileName) annotation(
     Placement(transformation(origin = {28, 0}, extent = {{-15, -15}, {15, 15}})));
-  triangular_pos pos_driver() annotation(
+  triangular_pos pos_driver annotation(
     Placement(transformation(origin = {-24, 0}, extent = {{-10, -10}, {10, 10}})));
 equation
   connect(coil.pos_a, coil.pos_b) annotation(

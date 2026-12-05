@@ -154,12 +154,12 @@
         "phase":"dynamic",
         "main":"DynamicPhaseM04",
         "coil": "BIPM_coil_2V4",
-        "magnetic_field":"BIPM_magnetic_field_01",
+        "magnetic_field":"BIPM_magnetic_field_02",
         "motion":{
             "driver":"triangular_position_noise",
             "amplitude":0.0020,
             "offset":0,
-            "period":20,
+            "period":25,
             "sigma_pos":0.00000,
             "T_sample":0.01,
             "f_cut":0.1
@@ -176,13 +176,13 @@
         "phase":"dynamic",
         "main":"DynamicPhaseM04",
         "coil": "BIPM_coil_2V4",
-        "magnetic_field":"BIPM_magnetic_field_01",
+        "magnetic_field":"BIPM_magnetic_field_02",
         "motion":{
             "driver":"triangular_position_noise",
             "amplitude":0.0020,
             "offset":0,
-            "period":20,
-            "sigma_pos":0.0000005,
+            "period":25,
+            "sigma_pos":0.00005,
             "T_sample":0.01,
             "f_cut":0.1
         },
@@ -191,6 +191,72 @@
             "numberOfIntervals":1000
         },
         "comment":"This configuration uses a position_driver with noise"
+    },
+    "DynamicPhaseConf13":
+    {
+        "class":"DynamicPhaseC02",
+        "phase":"dynamic",
+        "main":"DynamicPhaseM04",
+        "coil": "BIPM_coil_2V4",
+        "magnetic_field":"BIPM_magnetic_field_02",
+        "motion":{
+            "driver":"triangular_position_noise",
+            "amplitude":0.0020,
+            "offset":0,
+            "period":25,
+            "sigma_pos":0.000005,
+            "T_sample":0.01,
+            "f_cut":0.1
+        },
+        "simulation":{
+            "stopTime":100,
+            "numberOfIntervals":1000
+        },
+        "comment":"This configuration uses a position_driver with noise"
+    },
+    "DynamicPhaseConf14":
+    {
+        "class":"DynamicPhaseC02",
+        "phase":"dynamic",
+        "main":"DynamicPhaseM04",
+        "coil": "BIPM_coil_2V4",
+        "magnetic_field":"BIPM_magnetic_field_02",
+        "motion":{
+            "driver":"triangular_position_noise",
+            "amplitude":0.0040,
+            "offset":0,
+            "period":25,
+            "sigma_pos":0.000005,
+            "T_sample":0.01,
+            "f_cut":0.1
+        },
+        "simulation":{
+            "stopTime":100,
+            "numberOfIntervals":1000
+        },
+        "comment":"This configuration uses a position_driver with noise"
+    },
+    "DynamicPhaseConf15":
+    {
+        "class":"DynamicPhaseC02",
+        "phase":"dynamic",
+        "main":"DynamicPhaseM04",
+        "coil": "BIPM_coil_2V4",
+        "magnetic_field":"BIPM_magnetic_field_02",
+        "motion":{
+            "driver":"triangular_position_noise",
+            "amplitude":0.0040,
+            "offset":0,
+            "period":25,
+            "sigma_pos":5e-6,
+            "T_sample":0.01,
+            "f_cut":0.1
+        },
+        "simulation":{
+            "stopTime":1000,
+            "numberOfIntervals":10000
+        },
+        "comment":"This configuration is a test of noise parameter setting."
     },
     "DynamicPhaseConft1":
     {
@@ -201,16 +267,16 @@
         "magnetic_field":"BIPM_magnetic_field_01",
         "motion":{
             "driver":"triangular_position_noise",
-            "amplitude":0.0020,
+            "amplitude":0.0040,
             "offset":0,
-            "period":20,
-            "sigma_pos":0.00000,
+            "period":25,
+            "sigma_pos":5e-6,
             "T_sample":0.01,
             "f_cut":0.1
         },
         "simulation":{
-            "stopTime":100,
-            "numberOfIntervals":1000
+            "stopTime":1000,
+            "numberOfIntervals":10000
         },
         "comment":"This configuration is a test of noise parameter setting."
     },
